@@ -8,7 +8,7 @@ class TransferPage {
 
   visit() { this.transferLink.click() }
 
-  transferir(monto) {
+  transferir(monto, capture = false) {
     this.amountInput.clear().type(monto)
     this.fromAccount.find('option').should('have.length.at.least', 2)
     this.fromAccount.then($select => {
@@ -20,6 +20,12 @@ class TransferPage {
       this.fromAccount.select(fromAccountId)
       this.toAccount.select(toAccountId)
     })
+    if (capture) {
+      this.submitButton.closest('form').screenshot('transfer-form', {
+        blackout: ['select', 'option'],
+        overwrite: true
+      })
+    }
     this.submitButton.click()
   }
 

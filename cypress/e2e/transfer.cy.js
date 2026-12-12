@@ -24,7 +24,7 @@ describe('Transferencia de fondos', () => {
       cy.intercept('POST', '**/transfer**').as('transferRequest')
 
       TransferPage.visit()
-      TransferPage.transferir(data.validTransfer.amount)
+      TransferPage.transferir(data.validTransfer.amount, true)
 
       cy.get('@selectedAccounts').then(({ fromAccountId, toAccountId }) => {
         cy.wait('@transferRequest').then(({ request, response }) => {
@@ -39,6 +39,7 @@ describe('Transferencia de fondos', () => {
       })
 
       TransferPage.validarTransferenciaExitosa()
+      TransferPage.successMessage.screenshot('transfer-confirmation', { overwrite: true })
     })
   })
 
