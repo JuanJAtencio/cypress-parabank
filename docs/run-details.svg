@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="425" viewBox="0 0 1000 425">
+<title>Cypress JUnit results · GitHub Actions 49008317273</title>
+<rect width="1000" height="425" rx="14" fill="#0b1e32"/>
+<g font-family="Arial, sans-serif">
+<text x="30" y="35" font-size="17" fill="#6de6cb" text-anchor="start">CYPRESS   /   ELECTRON</text><text x="30" y="78" font-size="32" fill="white" text-anchor="start">ParaBank</text><text x="968" y="76" font-size="24" fill="#6de6cb" text-anchor="end">5 of 5 tests passed</text>
+<rect y="100" width="1000" height="40" fill="#ddeaf3"/>
+<text x="30" y="126" font-size="18" fill="#17334a" text-anchor="start">JUnit test case</text><text x="850" y="126" font-size="18" fill="#17334a" text-anchor="end">Time</text><text x="968" y="126" font-size="18" fill="#17334a" text-anchor="end">Result</text>
+<rect y="140" width="1000" height="48" fill="white"/><text x="30" y="170" font-size="18" fill="#17334a" text-anchor="start">Login fallido con credenciales incorrectas</text><text x="850" y="170" font-size="18" fill="#17334a" text-anchor="end">2.311 s</text><text x="968" y="170" font-size="18" fill="#006854" text-anchor="end">Pass</text>
+<rect y="188" width="1000" height="48" fill="#eef4f8"/><text x="30" y="218" font-size="18" fill="#17334a" text-anchor="start">Login exitoso</text><text x="850" y="218" font-size="18" fill="#17334a" text-anchor="end">1.290 s</text><text x="968" y="218" font-size="18" fill="#006854" text-anchor="end">Pass</text>
+<rect y="236" width="1000" height="48" fill="white"/><text x="30" y="266" font-size="18" fill="#17334a" text-anchor="start">Registra un cliente con datos válidos</text><text x="850" y="266" font-size="18" fill="#17334a" text-anchor="end">3.524 s</text><text x="968" y="266" font-size="18" fill="#006854" text-anchor="end">Pass</text>
+<rect y="284" width="1000" height="48" fill="#eef4f8"/><text x="30" y="314" font-size="18" fill="#17334a" text-anchor="start">Transferencia exitosa entre cuentas</text><text x="850" y="314" font-size="18" fill="#17334a" text-anchor="end">2.179 s</text><text x="968" y="314" font-size="18" fill="#006854" text-anchor="end">Pass</text>
+<rect y="332" width="1000" height="48" fill="white"/><text x="30" y="362" font-size="18" fill="#17334a" text-anchor="start">Verifica que la request de transferencia se envía al servidor</text><text x="850" y="362" font-size="18" fill="#17334a" text-anchor="end">2.376 s</text><text x="968" y="362" font-size="18" fill="#006854" text-anchor="end">Pass</text>
+<text x="30" y="409" font-size="16" fill="#c3d9ed" text-anchor="start">12 Dec 2026    /    GitHub Actions    /    49008317273</text>
+</g></svg>
