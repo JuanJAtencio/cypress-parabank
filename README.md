@@ -12,7 +12,7 @@ End-to-end test automation portfolio project for the [ParaBank](https://parabank
 | Authentication | Login with invalid credentials | Error message is displayed |
 | Registration | Register a customer with unique data | Welcome message and authenticated session |
 | Transfers | Transfer funds between different accounts | Transfer confirmation is displayed |
-| Network | Inspect the transfer request with `cy.intercept()` | Server responds with HTTP `200` |
+| Network | Inspect the transfer request with `cy.intercept()` | Amount and account IDs match the form, and the server responds with HTTP `200` |
 
 See the complete [test strategy](docs/test-strategy.md) for scope, risks and execution criteria.
 

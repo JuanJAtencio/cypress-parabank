@@ -26,8 +26,16 @@ describe('Transferencia de fondos', () => {
       TransferPage.visit()
       TransferPage.transferir(data.validTransfer.amount)
 
-      cy.wait('@transferRequest').then((interception) => {
-        expect(interception.response?.statusCode).to.eq(200)
+      cy.get('@selectedAccounts').then(({ fromAccountId, toAccountId }) => {
+        cy.wait('@transferRequest').then(({ request, response }) => {
+          const params = new URL(request.url).searchParams
+          const body = typeof request.body === 'string' ? Object.fromEntries(new URLSearchParams(request.body)) : request.body
+          const field = key => params.get(key) ?? body?.[key]
+          expect(String(field('fromAccountId'))).to.eq(fromAccountId)
+          expect(String(field('toAccountId'))).to.eq(toAccountId)
+          expect(Number(field('amount'))).to.eq(Number(data.validTransfer.amount))
+          expect(response?.statusCode).to.eq(200)
+        })
       })
 
       TransferPage.validarTransferenciaExitosa()

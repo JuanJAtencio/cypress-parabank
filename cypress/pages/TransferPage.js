@@ -15,6 +15,8 @@ class TransferPage {
       const fromAccountId = $select.find('option').eq(0).val()
       const toAccountId = $select.find('option').eq(1).val()
 
+      expect(fromAccountId).not.to.equal(toAccountId)
+      cy.wrap({ fromAccountId, toAccountId }).as('selectedAccounts')
       this.fromAccount.select(fromAccountId)
       this.toAccount.select(toAccountId)
     })
