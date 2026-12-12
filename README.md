@@ -1,8 +1,12 @@
-# ParaBank QA Automation with Cypress
+# ParaBank end-to-end testing with Cypress
 
 [![Cypress E2E Tests](https://github.com/JuanJAtencio/cypress-parabank/actions/workflows/cypress-tests.yml/badge.svg)](https://github.com/JuanJAtencio/cypress-parabank/actions/workflows/cypress-tests.yml)
 
-End-to-end test automation portfolio project for the [ParaBank](https://parabank.parasoft.com/parabank) banking demo. The suite covers authentication, customer registration and fund transfers using Cypress, JavaScript, fixtures, Page Object Model and GitHub Actions.
+A transfer confirmation can appear even if the browser sends the wrong amount. This suite checks the confirmation and compares the outgoing request against the selected accounts and amount on the [ParaBank demo](https://parabank.parasoft.com/parabank).
+
+[Execution report](docs/execution-report.md) · [Test strategy](docs/test-strategy.md) · [Transfer test](cypress/e2e/transfer.cy.js) · [Page Object](cypress/pages/TransferPage.js)
+
+[![5 tests passed on 12 December 2026](docs/results.svg)](docs/execution-report.md)
 
 ## Test coverage
 
@@ -14,34 +18,22 @@ End-to-end test automation portfolio project for the [ParaBank](https://parabank
 | Transfers | Transfer funds between different accounts | Transfer confirmation is displayed |
 | Network | Inspect the transfer request with `cy.intercept()` | Amount and account IDs match the form, and the server responds with HTTP `200` |
 
-See the complete [test strategy](docs/test-strategy.md) for scope, risks and execution criteria.
+The tests check browser behaviour and the transfer request. Balance reconciliation and database validation remain outside this suite.
 
-## Technologies
+## How the suite works
 
-- Cypress 14
-- JavaScript
-- Node.js and npm
-- Page Object Model
-- Fixtures and dynamic test data
-- Network validation with `cy.intercept()`
-- GitHub Actions
-- JUnit reports
-
-## Project structure
-
-```text
-.
-├── .github/workflows/cypress-tests.yml
-├── cypress/
-│   ├── e2e/
-│   ├── fixtures/
-│   ├── pages/
-│   └── support/
-├── docs/test-strategy.md
-├── cypress.config.js
-├── package.json
-└── README.md
+```mermaid
+flowchart TD
+  A[Fixtures and generated data] --> B[Cypress specs]
+  B --> C[Page Objects]
+  C --> D[ParaBank in Electron]
+  D --> E[UI assertions]
+  D --> F[Transfer request interception]
+  E --> G[JUnit results]
+  F --> G
 ```
+
+Page Objects isolate selectors. Registration generates a unique username. The transfer test uses `cy.intercept()` to inspect the POST request and checks the response status. The public demo must be online and the demo user needs two accounts. Registration and transfer tests change demo data.
 
 ## Run locally
 
@@ -50,7 +42,7 @@ Requirements: Node.js 20 or newer and npm.
 ```bash
 git clone https://github.com/JuanJAtencio/cypress-parabank.git
 cd cypress-parabank
-npm install
+npm ci
 npm test
 ```
 
@@ -66,20 +58,8 @@ Run the CI command with JUnit reporting:
 npm run test:ci
 ```
 
-## Automation design
-
-- `baseUrl` centralizes the target environment.
-- Page Objects isolate selectors and reusable user actions.
-- Fixtures separate test data from test logic.
-- Unique usernames prevent registration collisions.
-- Transfers select different origin and destination accounts.
-- Run-mode retries reduce noise caused by the public demo environment.
-- Screenshots and JUnit results are uploaded by GitHub Actions for 14 days.
-
 ## Continuous integration
 
-The `Cypress E2E Tests` workflow runs on pushes and pull requests to `main`, and it can also be started manually from the Actions tab. A failed execution preserves screenshots and the JUnit report as downloadable evidence.
+The [GitHub Actions workflow](.github/workflows/cypress-tests.yml) runs on pushes and pull requests to `main` or by manual dispatch. Each run attempts to upload JUnit XML and any failure screenshots for 14 days. The badge shows current status. The chart links to the [dated report](docs/execution-report.md) for [this run](https://github.com/JuanJAtencio/cypress-parabank/actions/runs/49006743064).
 
-## Author
-
-**Juan José Atencio** — QA Analyst focused on banking, API testing and test automation.
+[Juan José Atencio](https://github.com/JuanJAtencio) · QA Analyst, Banking & Fintech
